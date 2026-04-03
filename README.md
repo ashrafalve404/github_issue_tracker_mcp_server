@@ -1,51 +1,116 @@
-# 🚀 Build & Monetize Your First MCP Server (Model Context Protocol) | MCPize Tutorial — Learn with Sumit
+# GitHub Issue Tracker MCP Server
 
-Welcome to the official source code repository for the **Build & Monetize Your First MCP Server (Model Context Protocol) | MCPize Tutorial** on [YouTube](https://youtube.com/@learnwithsumit). This tutorial is designed for developers who want a clear, engineering-level understanding of how we can build MCP Servers for production, deploy it and start monetization.
+A production-oriented Model Context Protocol (MCP) server built with TypeScript and Octokit. It exposes GitHub issue management tools over HTTP so AI clients such as Cursor, Claude-compatible MCP clients, and MCP Inspector can discover and invoke them.
 
-🎬 **Watch the full tutorial:**
-👉 [Build & Monetize Your First MCP Server (Model Context Protocol) | MCPize Tutorial]([https://youtu.be/g3nj8SIO7Vs](https://youtu.be/opyVglTu_tM))
-[![Watch the video](https://img.youtube.com/vi/opyVglTu_tM/maxresdefault.jpg)](https://www.youtube.com/watch?v=g3nj8SIO7Vs)
+## Architecture
 
----
+The code follows the same layered architecture as your project diagram:
 
-## 📚 What You’ll Learn
+- **HTTP Layer**: Express app with `GET /health` and `POST /mcp`
+- **MCP Layer**: Tool registration and MCP server composition
+- **Logic Layer**: Shared formatting and error normalization
+- **GitHub Layer**: Octokit client authenticated via `GITHUB_TOKEN`
+- **Client Layer**: Cursor / Claude-compatible clients / MCP Inspector
 
-This video covers:
+Project structure:
 
-- ✅ What the Model Context Protocol (MCP) is and how it works.
-- ✅ How to build a GitHub Issue Tracker using TypeScript and Octokit.
-- ✅ Connecting your local MCP server to AI clients like Cursor.
-- ✅ Deploying your server for free using the MCPize platform.
-- ✅ Setting up AI-generated pricing plans to monetize your developer tools.
+```text
+src/
+  config/
+    env.ts
+  github/
+    client.ts
+  logic/
+    errors.ts
+    formatters.ts
+  mcp/
+    server.ts
+    registerTools.ts
+  tools/
+    listIssues.ts
+    triageIssue.ts
+    weeklyDigest.ts
+    releaseNotes.ts
+    addComment.ts
+  index.ts
+```
 
----
+## Implemented MCP Tools
 
-## 🧑‍💻 Tech Stack
+- `list_issues` — list issues for a repository
+- `triage_issue` — auto-label issue as `bug` or `enhancement`
+- `weekly_digest` — summarize last 7 days of issue updates
+- `release_notes` — generate release notes from recently merged PRs
+- `add_comment` — add comment to issue or PR
 
-- [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro)
+## Requirements
 
----
+- Node.js 20+
+- A GitHub Personal Access Token with repository permissions
 
-## 🤝 Contribution
+## Environment Setup
 
-This repository is primarily for educational purposes based on the YouTube crash course. Feel free to fork the project, submit issues, or make improvements for your own learning!
+Create `.env` from `.env.example`:
 
----
+```bash
+cp .env.example .env
+```
 
-## 🧠 Author
+Set values:
 
-**Sumit Saha** — Bangladeshi Software Engineer and Programming Educator. Founder of Learn with Sumit (LWS) and logicBase Labs; Co-founder of Analyzen [Learn with Sumit](https://youtube.com/@LearnwithSumit)
-📧 [sayhitorainmaker@gmail.com](mailto:sayhitorainmaker@gmail.com)
-🌐 [www.sumitsaha.me](https://www.sumitsaha.com)
+- `GITHUB_TOKEN` (required)
+- `PORT` (optional, default `8080`)
 
----
+## Local Development
 
-## ⭐ Show Your Support
+Install dependencies:
 
-If this crash course helped you, please:
+```bash
+npm install
+```
 
-- ⭐ Star this repo
-- 🍿 Subscribe on [YouTube](https://youtube.com/@LearnwithSumit)
-- 🧑‍🏫 Share it with others!
+Run in development mode:
 
----
+```bash
+npm run dev
+```
+
+Build:
+
+```bash
+npm run build
+```
+
+Run compiled server:
+
+```bash
+npm start
+```
+
+## Endpoints
+
+- Health: `http://localhost:8080/health`
+- MCP transport: `http://localhost:8080/mcp`
+
+## MCP Inspector
+
+```bash
+npx @anthropic-ai/mcp-inspector
+```
+
+Then connect Inspector to:
+
+- `http://localhost:8080/mcp`
+
+## Client Integration
+
+See detailed setup instructions:
+
+- [`docs/clients.md`](docs/clients.md)
+
+## MCPize Deployment
+
+See deployment guide:
+
+- [`docs/deployment-mcpize.md`](docs/deployment-mcpize.md)
+
